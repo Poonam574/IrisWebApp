@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Investment Result</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>📊 Smart Investment Plan</h1>
+
+    <p><strong>Monthly Salary:</strong> ₹{{ salary }}</p>
+    <p><strong>Goal Profit:</strong> ₹{{ goal }}</p>
+    <p><strong>Investment Type:</strong> {{ invest_type }}</p>
+    <p><strong>Recommended Investment from Salary:</strong> ₹{{ invest_amount }}</p>
+    <p><strong>Estimated 1-Year Profit:</strong> ₹{{ estimated_profit }}</p>
+
+    {% if invest_type == "Credit Card" %}
+        <hr>
+        <h3>💳 Credit Card Investment Details:</h3>
+        <p><strong>Credit Card Invest:</strong> ₹{{ cc_amount }}</p>
+        <p><strong>Interest to Pay:</strong> ₹{{ interest_cost }}</p>
+        <p><strong>Profit from CC Investment:</strong> ₹{{ profit_cc }}</p>
+        <p><strong>Net Profit after Interest:</strong> ₹{{ net_profit_cc }}</p>
+    {% endif %}
+<h2>💡 AI Suggested Investment:</h2>
+<p>Type: {{ invest_type }}</p>
+<p>Invest Amount: ₹{{ invest_amount }}</p>
+<p>Estimated Profit: ₹{{ estimated_profit }}</p>
+
+<h2>🏆 Best Investment Suggestion:</h2>
+<p>Type: {{ best_option.type }}</p>
+<p>Invest Amount: ₹{{ best_option.invest_amount }}</p>
+<p>Expected Profit: ₹{{ best_option.profit }}</p>
+<div style="margin-top:20px;">
+    <a href="/ai_chart/{{ salary }}/{{ goal }}" target="_blank" class="btn">📊 AI Prediction Visualization</a>
+    <a href="/best_chart/{{ salary }}/{{ goal }}" target="_blank" class="btn">🏆 Best Investment Visualization</a>
+</div>
+
+    <a href="/" class="btn">🔙 Back</a>
+</div>
+</body>
+</html>

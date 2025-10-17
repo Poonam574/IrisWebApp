@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Investment Advisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>💰 AI Investment Advisor</h1>
+    <form action="/predict" method="post">
+        <label>Monthly Salary (₹):</label>
+        <input type="number" name="salary" required>
+
+        <label>Goal Profit (₹ per year):</label>
+        <input type="number" name="goal" required>
+
+        <label>Investment Type:</label>
+        <select name="investment_type">
+            <option value="Mutual Funds">Mutual Funds</option>
+            <option value="Stocks">Stocks</option>
+            <option value="Crypto">Crypto</option>
+            <option value="Real Estate">Real Estate</option>
+            <option value="Credit Card">Credit Card</option>
+        </select>
+
+        <!-- Optional Credit Card Fields -->
+        <div id="credit-card-fields" style="display:none; margin-top:10px;">
+            <label>Credit Card Amount (₹ per month):</label>
+            <input type="number" name="cc_amount" placeholder="Optional">
+
+            <label>Credit Card Interest Rate (% per year):</label>
+            <input type="number" name="cc_interest" placeholder="Optional">
+        </div>
+
+        <button type="submit">Get Advice</button>
+    </form>
+</div>
+<marquee behavior="scroll" direction="left" scrollamount="5">
+    {{ news_text|safe }}
+</marquee>
+
+<!-- Scrolling News / Tips -->
+<div class="news-marquee">
+    <span>💡 Tip: Always diversify your investments! &nbsp;&nbsp; 📈 Stocks can grow faster, but Real Estate is safer. &nbsp;&nbsp; 💳 Use Credit Card wisely to maximize rewards!</span>
+</div>
+
+
+
+<script>
+// Show/hide Credit Card inputs based on selection
+const investmentSelect = document.querySelector('select[name="investment_type"]');
+const ccFields = document.getElementById('credit-card-fields');
+
+investmentSelect.addEventListener('change', function() {
+    if (this.value === "Credit Card") {
+        ccFields.style.display = "block";
+    } else {
+        ccFields.style.display = "none";
+    }
+});
+</script>
+</body>
+</html>
